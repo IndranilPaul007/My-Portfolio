@@ -46,6 +46,6 @@ indranil-terminal-portfolio/
 👤 Author & Connect
 Indranil Paul — Sophomore at NIET Marik (NIMS University) | Robotics, AI, & Full-Stack Developer
 
-GitHub Profile
+[GitHub Profile](https://github.com/IndranilPaul007)
 
-LinkedIn Node
+[LinkedIn Node](https://www.linkedin.com/in/indranil-paul-7009a8242/)
