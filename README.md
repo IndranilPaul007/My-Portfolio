@@ -1,21 +1,45 @@
-<<<<<<< HEAD
-# React + Vite
+# 🦾 Indranil Paul | 3D Cinematic Portfolio & Neural Ops System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A high-performance, 4K cinematic portfolio engineered with **React**, **Vite**, and **React Three Fiber**. Blending interactive 3D robotics, real-time WebGL post-processing shaders, and a sleek, glassmorphic terminal interface.
 
-Currently, two official plugins are available:
+[![Live Deployment](https://img.shields.io/badge/status-live-brightgreen)](https://indranil-portfolio-kappa.vercel.app/)
+[![Vercel](https://img.shields.io/badge/hosted%20on-Vercel-black)](https://indranil-portfolio-kappa.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Live Preview
+Experience the live portfolio here: [Indranil Portfolio](https://indranil-portfolio-kappa.vercel.app/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Key Architectural & Visual Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# IndranilPaul.github.io
-My Portfolio
->>>>>>> 6f7063b5d4a18b078879f807cd01f536cd5491a7
+*   **Fully Articulated 3D Robotic Arm:** Procedural math-driven kinematics built completely in code using React Three Fiber without needing heavy external 3D models.
+*   **Cinematic Post-Processing Engine:** Includes infinite-glow Bloom effects, custom Chromatic Aberration lens distortion, cinematic film grain, and atmospheric particle sparkles.
+*   **Modular Terminal Layout:** Clean, scannable data nodes and deployment modules detailing professional background, technical projects, and core capabilities.
+*   **Responsive & Smooth UX:** Styled with JetBrains Mono and Space Grotesk fonts, glassmorphism containers, and smooth anchor scrolling.
+
+---
+
+## 🛠️ Tech Stack
+
+*   **Frontend Framework:** React, Vite
+*   **3D Graphics & WebGL:** Three.js, React Three Fiber, Drei
+*   **Post-Processing:** React Postprocessing
+*   **Styling:** Modern CSS3, Flexbox, CSS Grid, Glassmorphism
+
+---
+
+## 📂 Project Structure
+
+```text
+indranil-terminal-portfolio/
+├── public/
+├── src/
+│   ├── App.jsx       # Main 3D Canvas, Robotic Arm kinematics & UI sections
+│   ├── App.css       # Neural theme, glassmorphism, and responsive grid styles
+│   └── main.jsx      # Application entry point
+├── index.html        # HTML shell
+├── package.json      # Dependencies and scripts
+└── vite.config.js    # Vite configuration
+```
