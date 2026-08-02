@@ -43,3 +43,9 @@ indranil-terminal-portfolio/
 ├── package.json      # Dependencies and scripts
 └── vite.config.js    # Vite configuration
 ```
+👤 Author & Connect
+Indranil Paul — Sophomore at NIET Marik (NIMS University) | Robotics, AI, & Full-Stack Developer
+
+GitHub Profile
+
+LinkedIn Node
