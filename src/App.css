@@ -115,7 +115,8 @@ body {
 }
 
 h1 {
-  font-size: 5rem;
+  /* Fluid typography: shrinks on phones, grows on desktops */
+  font-size: clamp(2.5rem, 8vw, 5rem);
   line-height: 1.1;
   margin: 0 0 1.5rem 0;
   font-weight: 700;
@@ -125,7 +126,8 @@ h1 {
 }
 
 .subtitle {
-  font-size: 1.2rem;
+  /* Fluid typography */
+  font-size: clamp(0.95rem, 3vw, 1.2rem);
   color: #9ca3af;
   margin-bottom: 2rem;
   max-width: 600px;
@@ -227,7 +229,8 @@ h1 {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  /* Lowered minimum width to 280px to fit on small phone screens without clipping */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
 }
 
@@ -331,4 +334,42 @@ h1 {
   color: #38bdf8;
   text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
   font-weight: 700;
+}
+
+/* ====================================================
+   MOBILE OPTIMIZATION (Fires on screens < 768px wide)
+   ==================================================== */
+@media (max-width: 768px) {
+  /* Reduce padding so content doesn't push off the screen */
+  .ui-layer {
+    padding: 6rem 1.5rem 2rem; 
+  }
+
+  /* Hide the navbar links to prevent overlapping the logo */
+  .nav-links {
+    display: none; 
+  }
+
+  /* Stack the system header vertically on small screens */
+  .ui-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .header-right { 
+    text-align: left; 
+  }
+
+  /* Stack buttons vertically */
+  .social-links-container {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .social-link {
+    text-align: center;
+    width: 100%;
+  }
 }

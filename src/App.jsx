@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Stars, Float, Environment, Sparkles } from '@react-three/drei';
 import { EffectComposer, Bloom, Vignette, ChromaticAberration, Noise } from '@react-three/postprocessing';
@@ -68,12 +68,25 @@ function RoboticArm() {
 }
 
 function App() {
+  // Mobile detection for performance optimization
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
     <div className="app-container">
       
       {/* BACKGROUND CANVAS */}
       <div className="canvas-container">
-        <Canvas camera={{ position: [0, 0, 10], fov: 45 }}>
+        <Canvas 
+          camera={{ position: [0, 0, 10], fov: 45 }}
+          dpr={isMobile ? 1 : [1, 1.5]} 
+          gl={{ powerPreference: "high-performance", antialias: !isMobile }}
+        >
           <color attach="background" args={['#010308']} />
           <Environment preset="city" />
           <spotLight position={[10, 10, 10]} color="#38bdf8" intensity={5} penumbra={1} castShadow />
@@ -83,12 +96,15 @@ function App() {
           <RoboticArm />
           <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.2} />
           
-          <EffectComposer disableNormalPass>
-            <Bloom luminanceThreshold={0.2} mipmapBlur intensity={1.5} />
-            <ChromaticAberration offset={[0.0015, 0.0015]} blendFunction={BlendFunction.NORMAL} />
-            <Noise opacity={0.04} blendFunction={BlendFunction.OVERLAY} />
-            <Vignette eskil={false} offset={0.1} darkness={1.2} />
-          </EffectComposer>
+          {/* Post-Processing strictly conditionally rendered to prevent mobile lag */}
+          {!isMobile && (
+            <EffectComposer disableNormalPass>
+              <Bloom luminanceThreshold={0.2} mipmapBlur intensity={1.5} />
+              <ChromaticAberration offset={[0.0015, 0.0015]} blendFunction={BlendFunction.NORMAL} />
+              <Noise opacity={0.04} blendFunction={BlendFunction.OVERLAY} />
+              <Vignette eskil={false} offset={0.1} darkness={1.2} />
+            </EffectComposer>
+          )}
         </Canvas>
       </div>
 
